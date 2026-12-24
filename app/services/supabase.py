@@ -30,9 +30,8 @@ class Supabase:
             except ValueError:
                 body = {}
             log.error(
-                "Supabase error: method=%s path=%s status=%s code=%s message=%s",
-                method,
-                path,
+                "Supabase error: url=%s status=%s code=%s message=%s",
+                str(r.request.url),
                 r.status_code,
                 body.get("code") or body.get("error_code") or body.get("error"),
                 body.get("msg") or body.get("message") or body.get("error_description")
