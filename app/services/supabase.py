@@ -1,7 +1,5 @@
 """Thin client for Supabase Auth (GoTrue) and Storage REST APIs."""
 import httpx
-import logging
-log = logging.getLogger("dinara")
 from app.core.config import get_settings
 from app.core.errors import AppError
 
@@ -29,14 +27,6 @@ class Supabase:
                 body = r.json()
             except ValueError:
                 body = {}
-            log.error(
-                "Supabase error: method=%s path=%s status=%s code=%s message=%s",
-                method,
-                path,
-                r.status_code,
-                body.get("code") or body.get("error_code") or body.get("error"),
-                body.get("msg") or body.get("message") or body.get("error_description")
-            )
             code = str(body.get("error_code") or body.get("error") or "")
             if r.status_code == 429:
                 raise AppError(429, "محاولات كثيرة، حاول لاحقاً", "rate_limited")
